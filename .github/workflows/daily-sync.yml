@@ -1,0 +1,23 @@
+name: Negarik daily checks
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check motion map and audio files
+        run: node negarik/tools/check.mjs
+      - name: Check downloader consistency
+        run: cmp tools/get.mjs negarik/get.mjs
